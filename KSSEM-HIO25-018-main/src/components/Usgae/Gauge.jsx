@@ -1,21 +1,22 @@
 import React from "react";
 import "./Usage.css";
 
-// Small reusable gauge component for left-column live values
-const Gauge = ({ label, value, unit = "L", color = "#00c6ff" }) => {
-  // value and unit displayed centrally; small semicircle background reused styles
-  const percentage = value / 100;
+// Small reusable gauge component for inline or small displays
+const Gauge = ({ label, value, unit = "L", color = "#00c6ff", size = "small" }) => {
+  // normalize percentage between 0 and 1
+  const percentage = Math.max(0, Math.min(1, (Number(value) || 0) / 100));
   const rotation = (1 - percentage) * 180;
+  const rootClass = size === "large" ? "gauge-large" : "mini-gauge";
 
   return (
-    <div className="mini-gauge">
-      <div className="mini-gauge-label">{label}</div>
-      <div className="mini-semicircle">
+    <div className={rootClass}>
+      {label && <div className={`${rootClass}-label`}>{label}</div>}
+      <div className={`${rootClass}-semicircle`}>
         <div
-          className="mini-fill"
+          className={`${rootClass}-fill`}
           style={{ transform: `rotate(${rotation}deg)`, background: color }}
         />
-        <div className="mini-center">{value}{unit}</div>
+        <div className={`${rootClass}-center`}>{value}{unit}</div>
       </div>
     </div>
   );
