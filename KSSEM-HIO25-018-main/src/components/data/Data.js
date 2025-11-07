@@ -58,7 +58,8 @@ export const list = [
     name: "Kitchen",
     location: "210 weavers colony, karnataka",
     price: "30Ltrs",
-    HREF:"https://blynk.cloud/dashboard/327846/global/devices/1/organization/327846/devices/1396554/dashboard",
+    // removed external Blynk dashboard link so Kitchen navigates to internal Usage page
+    route: "/usage?room=Kitchen",
   },
   {
     id: 2,

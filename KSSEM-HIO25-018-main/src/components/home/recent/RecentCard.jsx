@@ -34,7 +34,7 @@ const RecentCard = () => {
                     <button className="btn2">Start</button>
                   </a>
                 ) : (
-                  <Link to={route || "/Usage"}>
+                  <Link to={route || "/usage"}>
                     <button className="btn2">Start</button>
                   </Link>
                 )}
@@ -64,7 +64,7 @@ const RecentCard = () => {
                     <button className="btn2">Start</button>
                   </a>
                 ) : (
-                  <Link to={route || "/Usage"}>
+                  <Link to={route || "/usage"}>
                     <button className="btn2">Start</button>
                   </Link>
                 )}

@@ -1,6 +1,8 @@
 import React from "react";
+import { useLocation } from "react-router-dom";
 import "./Usage.css";
 import CurveGraph from "./Graph";
+import Gauge from "./Gauge";
 
 const Usage = () => {
   // UX Improvement: Consolidate data into a clear array of objects.
@@ -11,51 +13,56 @@ const Usage = () => {
     { label: "Monthly", value: 75, max: 100, unit: "L", color: "#32cd32" },
   ];
 
-  return (
-    // UI Improvement: Use a semantic <section> wrapper
-    <section className="usage-statistics">
-      <h1 className="usage-title">Overall Water Usage</h1>
-      
-      <div className="usage-container">
-        {usageData.map((data, index) => {
-          // UX Fix: Correctly calculate gauge rotation.
-          // The old logic (180 - value) was incorrect.
-          // This calculates the percentage and converts it to degrees (0-180).
-          // We use (1 - percentage) because 0% fill = 180deg rotation (hidden).
-          const percentage = data.value / data.max;
-          const rotation = (1 - percentage) * 180;
+  // read optional query param to show room name
+  const location = useLocation();
+  const params = new URLSearchParams(location.search);
+  const room = params.get("room") || "Overall";
 
-          return (
-            <div className="card" key={index}>
-              <h3>{data.label} Usage</h3>
-              <div className="semicircle-wrapper">
-                <div className="semicircle-bg">
-                  <div
-                    className="semicircle-fill"
-                    style={{
-                      // Apply the corrected rotation
-                      transform: `rotate(${rotation}deg)`,
-                      background: data.color,
-                    }}
-                  ></div>
+  return (
+    // page layout: left gauges + main content
+    <section className="usage-statistics usage-page">
+      <aside className="left-gauges">
+        <Gauge label="Today" value={30} unit="L" color="#00c6ff" />
+        <Gauge label="Weekly" value={65} unit="L" color="#ff6347" />
+        <Gauge label="Monthly" value={75} unit="L" color="#32cd32" />
+      </aside>
+
+      <main className="usage-main">
+        <h1 className="usage-title">{room} Water Usage</h1>
+
+        <div className="usage-container">
+          {usageData.map((data, index) => {
+            const percentage = data.value / data.max;
+            const rotation = (1 - percentage) * 180;
+
+            return (
+              <div className="card" key={index}>
+                <h3>{data.label} Usage</h3>
+                <div className="semicircle-wrapper">
+                  <div className="semicircle-bg">
+                    <div
+                      className="semicircle-fill"
+                      style={{
+                        transform: `rotate(${rotation}deg)`,
+                        background: data.color,
+                      }}
+                    ></div>
+                  </div>
+                  <div className="center-text">
+                    <span>{`${data.value}${data.unit}`}</span>
+                  </div>
                 </div>
-                <div className="center-text">
-                  {/* Display the value and unit */}
-                  <span>{`${data.value}${data.unit}`}</span>
+                <div className="range">
+                  <span>0{data.unit}</span>
+                  <span>{data.max}{data.unit}</span>
                 </div>
               </div>
-              <div className="range">
-                <span>0{data.unit}</span>
-                {/* UX Improvement: Show the actual max value */}
-                <span>{data.max}{data.unit}</span>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-      
-      {/* UI Improvement: Pass a title to the graph component */}
-      <CurveGraph title="Monthly Usage Trend (This Year vs. Last Year)" />
+            );
+          })}
+        </div>
+
+        <CurveGraph title="Monthly Usage Trend (This Year vs. Last Year)" />
+      </main>
     </section>
   );
 };
