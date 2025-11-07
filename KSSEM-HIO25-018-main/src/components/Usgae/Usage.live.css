@@ -1,0 +1,30 @@
+/* Additional styles for bathroom layout with live data */
+.bath-part-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.error-message {
+  color: #f44336;
+  font-size: 0.875rem;
+  margin-top: 8px;
+  text-align: center;
+}
+
+/* Enhanced live indicator for bathroom */
+.bath-part .live-indicator {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(76, 175, 80, 0.1);
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+}
+
+.bath-part .pulse {
+  width: 6px;
+  height: 6px;
+}
